@@ -30,6 +30,16 @@ describe('verb content', () => {
 		expect(verbs.map((v) => v.id).sort()).toEqual(fileIds('verbs').sort());
 	});
 
+	it('has a complete lemma', () => {
+		const bad = verbs.filter((v) => !hasForm(v.lemma));
+		expect(bad.map((v) => v.id)).toEqual([]);
+	});
+
+	it('has a valid auxiliary', () => {
+		const bad = verbs.filter((v) => !['hobn', 'zayn'].includes(v.auxiliary));
+		expect(bad.map((v) => `${v.id} -> ${v.auxiliary}`)).toEqual([]);
+	});
+
 	it('has at least one sense with english text', () => {
 		const bad = verbs.filter((v) => !v.senses?.some((s) => s.english?.trim()));
 		expect(bad.map((v) => v.id)).toEqual([]);
