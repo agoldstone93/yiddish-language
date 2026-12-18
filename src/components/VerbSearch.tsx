@@ -121,8 +121,8 @@ export function VerbSearch({
         {showMenu && matches.map((entry, index) => (
           <li
             key={entry.id}
-            className={`cursor-pointer px-4 py-2 text-sm transition-colors hover:bg-gray-200 dark:hover:bg-gray-800 ${
-              highlightedIndex === index ? 'bg-gray-700' : ''
+            className={`cursor-pointer px-4 py-2 text-sm transition-colors hover:bg-surface-highlight ${
+              highlightedIndex === index ? 'bg-surface-highlight' : ''
             }`}
             {...getItemProps({ item: entry, index })}
           >
@@ -138,7 +138,7 @@ export function VerbSearch({
           <li className="px-4 py-2 text-sm text-text-secondary">
             <a
               href="/admin/#/collections/verbs/new"
-              className="block -mx-4 -my-2 px-4 py-2 hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors"
+              className="block -mx-4 -my-2 px-4 py-2 hover:bg-surface-highlight transition-colors"
               target="_blank"
               rel="noopener noreferrer"
             >
