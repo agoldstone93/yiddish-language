@@ -9,6 +9,7 @@ import { getImperativeForms } from './imperative';
 import { getPastForms } from './past';
 
 const verbs = getAllVerbs();
+const persons = ['ikh', 'du', 'er_zi_es', 'mir', 'ir', 'zey'] as const satisfies readonly Person[];
 
 const tenses = {
 	past: getPastForms,
@@ -19,16 +20,25 @@ const tenses = {
 
 const count = (text: string, needle: string) => text.split(needle).length - 1;
 
-const allForms = (forms: Partial<Record<Person | 'du' | 'ir', VerbForm>> | null) =>
+const allForms = (forms: Partial<Record<Person, VerbForm>> | null) =>
 	Object.values(forms ?? {});
 
 describe('grammar engine over all verbs', () => {
-	it.each(Object.entries(tenses))('%s forms are well-formed for every verb', (_name, fn) => {
+	it.each(Object.entries(tenses))('%s forms are complete and well-formed for every verb', (name, fn) => {
 		const bad: string[] = [];
 		for (const verb of verbs) {
-			for (const form of allForms(fn(verb))) {
+			const forms = fn(verb);
+			const imperative = verb.conjugation.imperative;
+			const imperativePersons = imperative ? Object.keys(imperative) : ['du', 'ir'];
+			const expectedPersons = name === 'imperative' ? imperativePersons : persons;
+			expect.soft(forms && Object.keys(forms).sort(), verb.id).toEqual([...expectedPersons].sort());
+
+			for (const form of allForms(forms)) {
 				const text = `${form.yiddish}|${form.transliteration}`;
-				if (/undefined|null|\s{2}/.test(text) || form.yiddish !== form.yiddish.trim()) {
+				if (
+					/undefined|null|\s{2}/.test(text) ||
+					[form.yiddish, form.transliteration].some((value) => !value || value !== value.trim())
+				) {
 					bad.push(`${verb.id}: ${text}`);
 				}
 			}
@@ -37,11 +47,32 @@ describe('grammar engine over all verbs', () => {
 	});
 
 	it('past tense uses the verb auxiliary and never drops the participle', () => {
-		const bad = verbs.filter((verb) => {
+		const bad: string[] = [];
+		for (const verb of verbs) {
 			const past = getPastForms(verb);
-			return !past || !past.ikh.transliteration.startsWith(verb.auxiliary === 'zayn' ? 'bin' : 'hob');
-		});
-		expect(bad.map((v) => v.id)).toEqual([]);
+			const participle = verb.conjugation.past_participle;
+			if (!past || !participle) {
+				bad.push(`${verb.id}: missing past forms or past participle`);
+				continue;
+			}
+
+			const auxiliary = verb.auxiliary === 'zayn' ? 'bin' : 'hob';
+			if (!past.ikh?.transliteration.startsWith(`${auxiliary} `)) {
+				bad.push(`${verb.id} (ikh): expected auxiliary ${auxiliary}`);
+			}
+
+			const yiddish = verb.reflexive ? participle.yiddish.replace(/ זיך$/, '') : participle.yiddish;
+			const transliteration = verb.reflexive
+				? participle.transliteration.replace(/ zikh$/, '')
+				: participle.transliteration;
+			for (const person of persons) {
+				const form = past[person];
+				if (!form?.yiddish.endsWith(` ${yiddish}`) || !form.transliteration.endsWith(` ${transliteration}`)) {
+					bad.push(`${verb.id} (${person}): expected past participle ${yiddish} | ${transliteration}`);
+				}
+			}
+		}
+		expect(bad).toEqual([]);
 	});
 
 	it('reflexive verbs contain zikh exactly once per form, others never', () => {
