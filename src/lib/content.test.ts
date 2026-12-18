@@ -3,18 +3,22 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-import { getAllCategories } from './categories';
-import { getAllNouns } from './nouns';
-import { getAllVerbs } from './verbs';
+import { getAllCategories, getCategory } from './categories';
+import { getAllNouns, getNoun } from './nouns';
+import { getAllVerbs, getVerb } from './verbs';
 
 const contentDir = path.join(process.cwd(), 'content');
 const persons = ['ikh', 'du', 'er_zi_es', 'mir', 'ir', 'zey'] as const;
 
-const fileIds = (dir: string) =>
+const mismatchedIds = (dir: string, getEntry: (id: string) => { id: string } | null) =>
 	fs
 		.readdirSync(path.join(contentDir, dir))
 		.filter((f) => f.endsWith('.yml'))
-		.map((f) => path.parse(f).name);
+		.flatMap((file) => {
+			const stem = path.parse(file).name;
+			const id = getEntry(stem)?.id;
+			return id === stem ? [] : [{ file, id }];
+		});
 
 const verbs = getAllVerbs();
 const nouns = getAllNouns();
@@ -27,7 +31,7 @@ const hasForm = (form?: { yiddish?: string; transliteration?: string }) =>
 
 describe('verb content', () => {
 	it('has an id matching its filename', () => {
-		expect(verbs.map((v) => v.id).sort()).toEqual(fileIds('verbs').sort());
+		expect(mismatchedIds('verbs', getVerb)).toEqual([]);
 	});
 
 	it('has a complete lemma', () => {
@@ -75,7 +79,7 @@ describe('verb content', () => {
 
 describe('noun content', () => {
 	it('has an id matching its filename', () => {
-		expect(nouns.map((n) => n.id).sort()).toEqual(fileIds('nouns').sort());
+		expect(mismatchedIds('nouns', getNoun)).toEqual([]);
 	});
 
 	it('has a lemma, valid gender and number, and senses', () => {
@@ -97,7 +101,7 @@ describe('noun content', () => {
 
 describe('category content', () => {
 	it('has an id matching its filename', () => {
-		expect(categories.map((c) => c.id).sort()).toEqual(fileIds('categories').sort());
+		expect(mismatchedIds('categories', getCategory)).toEqual([]);
 	});
 
 	it('has an example slug that is an existing verb', () => {
