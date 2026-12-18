@@ -5,6 +5,7 @@
   --background: var(--color-orange-50);
   --foreground: var(--color-gray-900);
   --surface-panel: var(--color-orange-100);
+  --surface-highlight: var(--color-orange-200);
   --text-secondary: var(--color-gray-600);
   --text-link: var(--color-gray-500);
   --border-default: var(--color-gray-300);
@@ -16,6 +17,7 @@
     --background: var(--color-gray-950);
     --foreground: var(--color-gray-100);
     --surface-panel: var(--color-gray-800);
+    --surface-highlight: var(--color-gray-800);
     --text-secondary: var(--color-gray-400);
     --text-link: var(--color-gray-400);
     --border-default: var(--color-gray-700);
@@ -26,6 +28,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-surface-panel: var(--surface-panel);
+  --color-surface-highlight: var(--surface-highlight);
   --color-text-secondary: var(--text-secondary);
   --color-text-link: var(--text-link);
   --color-border-default: var(--border-default);
