@@ -10,5 +10,14 @@ export default defineConfig({
   test: {
     globals: true,
     environment: 'jsdom',
+    coverage: {
+      provider: 'v8',
+      include: ['src/**'],
+      exclude: ['src/**/*.test.{ts,tsx}', 'src/types/**'],
+      reporter: ['text', 'lcov'],
+      thresholds: {
+        'src/lib/grammar/**': { statements: 90, branches: 85, functions: 90, lines: 90 },
+      },
+    }
   },
 });
