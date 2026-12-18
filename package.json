@@ -16,6 +16,7 @@
     "test": "vitest",
     "test:run": "vitest run",
     "test:ui": "vitest --ui",
+    "test:coverage": "vitest run --coverage",
     "fetch:verb": "node scripts/fetch-verb-from-wiktionary.js"
   },
   "dependencies": {
@@ -33,6 +34,7 @@
     "@types/node": "^26",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@vitest/coverage-v8": "^5.1.2",
     "esbuild": "^0.28.2",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
