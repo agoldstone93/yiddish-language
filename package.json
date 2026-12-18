@@ -11,6 +11,7 @@
     "build:search-index": "node scripts/build-search-index.mjs",
     "start": "node scripts/switch-decap-config.mjs prod && next start",
     "lint": "eslint",
+    "typecheck": "tsc --noEmit",
     "cms:config:local": "node scripts/switch-decap-config.mjs local",
     "cms:config:prod": "node scripts/switch-decap-config.mjs prod",
     "test": "vitest",
