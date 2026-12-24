@@ -65,7 +65,7 @@ export function Header({
         </div>
         <nav aria-label="Secondary" className="flex items-stretch gap-4">
           {rightLinks.map((l) => (
-            <Link
+            <a
               key={l.label}
               href={l.href}
               className={`flex h-full items-center pt-1.5 text-sm ${
@@ -75,7 +75,7 @@ export function Header({
               }`}
             >
               {l.label}
-            </Link>
+            </a>
           ))}
         </nav>
       </div>
