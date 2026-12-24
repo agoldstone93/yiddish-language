@@ -31,26 +31,33 @@ export function VerbSearch({
   const router = useRouter();
   const [inputValue, setInputValue] = useState('');
 
+  const indexedVerbs = useMemo(
+    () =>
+      verbs.map((entry) => ({
+        entry,
+        normalisedTerms: entry.searchTerms.map(normaliseForSearch),
+      })),
+    [verbs]
+  );
+
   const matches = useMemo(() => {
     const needle = normaliseForSearch(inputValue);
     if (!needle) return [];
 
-    const score = (entry: SearchEntry) => {
-      const terms = entry.searchTerms.map(normaliseForSearch);
+    const score = (terms: string[]) => {
       if (terms.some((t) => t === needle)) return 0;
       if (terms.some((t) => t.startsWith(needle))) return 1;
       return 2;
     };
 
-    return verbs
-      .filter((entry) =>
-        entry.searchTerms.some((value) =>
-          normaliseForSearch(value).includes(needle)
-        )
+    return indexedVerbs
+      .filter(({ normalisedTerms }) =>
+        normalisedTerms.some((term) => term.includes(needle))
       )
-      .sort((a, b) => score(a) - score(b))
-      .slice(0, maxResults);
-  }, [inputValue, maxResults, verbs]);
+      .sort((a, b) => score(a.normalisedTerms) - score(b.normalisedTerms))
+      .slice(0, maxResults)
+      .map(({ entry }) => entry);
+  }, [indexedVerbs, inputValue, maxResults]);
 
   const handleSelect = useCallback(
     (selected: SearchEntry | null | undefined) => {
