@@ -1,4 +1,5 @@
 import { Verb, Person, VerbForm } from '@/types/verb';
+import { buildCompoundForms } from './reflexive';
 
 export const voltPresent: Record<Person, VerbForm> = {
   ikh: { yiddish: 'וואָלט', transliteration: 'volt' },
@@ -16,23 +17,5 @@ export function getConditionalForms(
   const pp = verb.conjugation.past_participle;
   if (!pp) return null;
 
-  const result = {} as Record<Person, VerbForm>;
-
-  (Object.keys(voltPresent) as Person[]).forEach((person) => {
-    const yiddishZikh = verb.reflexive ? ' זיך' : '';
-    const transliterationZikh = verb.reflexive ? ' zikh' : '';
-    const ppYiddish = verb.reflexive
-      ? pp.yiddish.replace(/\s?זיך$/, '')
-      : pp.yiddish;
-    const ppTranslit = verb.reflexive
-      ? pp.transliteration.replace(/\s?zikh$/, '')
-      : pp.transliteration;
-
-    result[person] = {
-      yiddish: `${voltPresent[person].yiddish}${yiddishZikh} ${ppYiddish}`,
-      transliteration: `${voltPresent[person].transliteration}${transliterationZikh} ${ppTranslit}`,
-    };
-  });
-
-  return result;
+  return buildCompoundForms(voltPresent, pp, verb.reflexive);
 }
