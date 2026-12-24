@@ -43,9 +43,9 @@ export function Header({
                 loading="eager"
                 src="/logo.svg"
                 alt="LoshnLab logo"
-                width={130}
+                width={113}
                 height={30}
-                className="inline-block dark:invert h-7.5 w-32.5"
+                className="inline-block dark:invert h-[30px] w-auto"
               />
             </Link>
             {leftLinks.map((l) => (
