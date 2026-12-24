@@ -2,7 +2,9 @@ import { Html, Head, Main, NextScript } from "next/document";
 import Script from "next/script";
 
 export default function Document() {
-  const enableAnalytics = process.env.NEXT_PUBLIC_ENABLE_ANALYTICS === "true";
+  const allowLocalAnalytics =
+    process.env.NEXT_PUBLIC_ENABLE_ANALYTICS === "true" &&
+    process.env.NODE_ENV !== "production";
 
   return (
     <Html lang="en">
@@ -16,7 +18,7 @@ export default function Document() {
       <body className="antialiased">
         <Main />
         <NextScript />
-        {enableAnalytics && (
+        {allowLocalAnalytics && (
           <Script id="goatcounter-allow-local" strategy="beforeInteractive">
             {"window.goatcounter = window.goatcounter || {}; window.goatcounter.allow_local = true;"}
           </Script>

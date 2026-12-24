@@ -14,6 +14,17 @@ const notoSansHebrew = Noto_Sans_Hebrew({
 
 type IdentityStatus = "idle" | "error";
 
+interface NetlifyIdentityWidget {
+  init?: () => void;
+  on?: (event: string, callback: () => void) => void;
+}
+
+declare global {
+  interface Window {
+    netlifyIdentity?: NetlifyIdentityWidget;
+  }
+}
+
 export default function App({ Component, pageProps }: AppProps) {
   const router = useRouter();
   const [identityStatus, setIdentityStatus] = useState<IdentityStatus>("idle");
@@ -31,7 +42,6 @@ export default function App({ Component, pageProps }: AppProps) {
   const attachIdentityHandlers = useCallback(() => {
     if (handlersAttachedRef.current) return;
 
-    // @ts-expect-error - provided by the Netlify Identity widget script at runtime
     const identity = window.netlifyIdentity;
     if (!identity?.on || !identity?.init) return;
 
@@ -44,16 +54,17 @@ export default function App({ Component, pageProps }: AppProps) {
         "",
         window.location.pathname + window.location.search
       );
-      void router.push("/admin/");
+      // /admin/ is a static HTML rewrite (Decap CMS), so a full browser navigation is required
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+      window.location.assign("/admin/");
     });
 
     identity.on("error", () => {
       setIdentityStatus("error");
     });
-  }, [router]);
+  }, []);
 
   const initIdentityIfPresent = useCallback(() => {
-    // @ts-expect-error - provided by the Netlify Identity widget script at runtime
     const identity = window.netlifyIdentity;
     if (!identity?.init) return;
 
