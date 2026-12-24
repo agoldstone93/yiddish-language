@@ -1,4 +1,4 @@
-import Head from "next/head";
+import { PageHead } from "@/components/PageHead";
 import type { GetStaticPaths, GetStaticProps, InferGetStaticPropsType } from "next";
 import { getAllNouns, getNoun } from "@/lib/nouns";
 import { getAllVerbs, getVerb } from "@/lib/verbs";
@@ -57,13 +57,12 @@ export default function DictionaryEntryPage({
 
   return (
     <>
-      <Head>
-        <title>{`${title} - LoshnLab Dictionary`}</title>
-        <meta name="description" content={description} />
-        <meta property="og:title" content={`LoshnLab Dictionary - ${title}`} />
-        <meta property="og:description" content={description} />
-        <meta property="og:url" content={`https://loshnlab.com/dictionary/${entryId}`} />
-      </Head>
+      <PageHead
+        title={title}
+        siteName="LoshnLab Dictionary"
+        description={description}
+        path={`/dictionary/${entryId}`}
+      />
 
       <div className="mx-auto max-w-3xl space-y-6 px-4 py-8">
         {/* Lemma */}

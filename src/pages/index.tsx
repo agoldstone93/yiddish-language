@@ -1,4 +1,4 @@
-import Head from "next/head";
+import { PageHead } from "@/components/PageHead";
 import { VerbSearch } from "@/components/VerbSearch";
 import { useSearchIndex } from "@/lib/useSearchIndex";
 
@@ -7,13 +7,12 @@ export default function Home() {
   const verbs = useSearchIndex();
   return (
     <>
-      <Head>
-        <title>LoshnLab - Yiddish Verb Conjugator</title>
-        <meta name="description" content="Free Yiddish verb conjugator with search by Yiddish, transliteration, or English. Explore conjugations, tenses, and examples." />
-        <meta property="og:title" content="LoshnLab - Yiddish learning resource and verb conjugator" />
-        <meta property="og:description" content="Free Yiddish verb conjugator with search by Yiddish, transliteration, or English. Explore conjugations, tenses, and examples." />
-        <meta property="og:url" content="https://loshnlab.com/" />
-      </Head>
+      <PageHead
+        title="LoshnLab - Yiddish Verb Conjugator"
+        siteName={null}
+        description="Free Yiddish verb conjugator with search by Yiddish, transliteration, or English. Explore conjugations, tenses, and examples."
+        path="/"
+      />
       <div className="mx-auto flex md:min-h-[75vh] min-h-[30vh] w-full max-w-3xl flex-col justify-center">
         <div className="space-y-6 text-center">
           <div className="space-y-1">

@@ -16,11 +16,11 @@ export const getStaticPaths: GetStaticPaths = async () => {
   };
 };
 
-export const getStaticProps: GetStaticProps<{ page: PageData }> = async ({
+export const getStaticProps: GetStaticProps<{ page: PageData; slug: string }> = async ({
   params,
 }) => {
   const slug = params?.slug as string;
   const page = getPage(slug);
   if (!page) return { notFound: true };
-  return { props: { page } };
+  return { props: { page, slug } };
 };

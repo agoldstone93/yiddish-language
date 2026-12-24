@@ -1,4 +1,4 @@
-import Head from 'next/head';
+import { PageHead } from '@/components/PageHead';
 import { Verb } from '@/types/verb';
 import { getAllVerbs, getVerb } from '@/lib/verbs';
 import { getPastForms } from '@/lib/grammar/past';
@@ -62,13 +62,12 @@ export default function VerbPage({ verb, category }: InferGetStaticPropsType<typ
 
   return (
     <>
-      <Head>
-        <title dir="ltr">{`${title} - LoshnLab`}</title>
-        <meta name="description" content={description} />
-        <meta property="og:title" content={`LoshnLab - ${title}`} />
-        <meta property="og:description" content={description} />
-        <meta property="og:url" content={`https://loshnlab.com/verbs/${verb.id}`} />
-      </Head>
+      <PageHead
+        title={title}
+        description={description}
+        path={`/verbs/${verb.id}`}
+        titleDir="ltr"
+      />
       <div className="max-w-4xl mx-auto space-y-4">
         <VerbSearch verbs={verbs} activeVerbId={verb.id} />
 

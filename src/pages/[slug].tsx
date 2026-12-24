@@ -1,9 +1,9 @@
-import Head from "next/head";
+import { PageHead } from "@/components/PageHead";
 import StaticPageLayout from "@/components/StaticPageLayout";
 import { getStaticPaths, getStaticProps } from "@/lib/staticPageProps";
-import { usePathname } from 'next/navigation'
 
 type PageProps = {
+  slug: string;
   page: {
     title: string;
     content: string;
@@ -12,16 +12,14 @@ type PageProps = {
 
 export { getStaticPaths, getStaticProps };
 
-export default function Page({ page }: PageProps) {
+export default function Page({ page, slug }: PageProps) {
   return (
     <>
-      <Head>
-        <title>{`${page.title} - LoshnLab`}</title>
-        <meta name="description" content={`${page.title} - Yiddish learning resource and verb conjugator`} />
-        <meta property="og:title" content={`LoshnLab - ${page.title}`} />
-        <meta property="og:description" content={`${page.title} - Yiddish learning resource and verb conjugator`} />
-        <meta property="og:url" content={`https://loshnlab.com${usePathname()}`} />
-      </Head>
+      <PageHead
+        title={page.title}
+        description={`${page.title} on LoshnLab — Yiddish learning resource and verb conjugator.`}
+        path={`/${slug}`}
+      />
       <StaticPageLayout {...page} />
     </>
   );

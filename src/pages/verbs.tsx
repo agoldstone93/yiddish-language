@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { InferGetStaticPropsType } from 'next';
-import Head from 'next/head';
+import { PageHead } from '@/components/PageHead';
 import type { Verb } from '@/types/verb';
 import { getAllVerbs } from '@/lib/verbs';
 import { formatVerbMeanings } from '@/lib/verbSenses';
@@ -31,13 +31,11 @@ export default function VerbsPage({ verbs }: InferGetStaticPropsType<typeof getS
 
   return (
     <>
-      <Head>
-        <title>All Verbs - LoshnLab</title>
-        <meta name="description" content="Browse all Yiddish verbs in the LoshnLab conjugator" />
-        <meta property="og:title" content="LoshnLab - All Yiddish Verbs" />
-        <meta property="og:description" content="Browse all Yiddish verbs in the LoshnLab conjugator" />
-        <meta property="og:url" content="https://loshnlab.com/verbs" />
-      </Head>
+      <PageHead
+        title="All Yiddish Verbs"
+        description="Browse all Yiddish verbs in the LoshnLab conjugator."
+        path="/verbs"
+      />
 
       <div className="page-shell space-y-4">
         <h1>List of all {verbs.length} verbs</h1>
