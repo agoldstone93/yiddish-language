@@ -1,9 +1,7 @@
-import fs from "fs";
-import path from "path";
-import { load } from "js-yaml";
 import Head from "next/head";
 import StaticPageLayout from "@/components/StaticPageLayout";
 import { getAllCategories, getCategory } from "@/lib/categories";
+import { getVerb } from "@/lib/verbs";
 import { GetStaticPaths, GetStaticProps } from "next";
 import { usePathname } from 'next/navigation'
 
@@ -35,13 +33,9 @@ export const getStaticProps: GetStaticProps<CategoryPageProps> = async ({
 	// Try to get a Yiddish lemma from the verb file matching the example slug
 	let exampleDisplay = category.exampleLabel || exampleSlug;
 	if (exampleSlug) {
-		const verbPath = path.join(process.cwd(), "content/verbs", `${exampleSlug}.yml`);
-		if (fs.existsSync(verbPath)) {
-			const raw = fs.readFileSync(verbPath, "utf8");
-			const verb = load(raw) as { lemma?: { yiddish?: string } };
-			if (verb?.lemma?.yiddish) {
-				exampleDisplay = verb.lemma.yiddish;
-			}
+		const verb = getVerb(exampleSlug);
+		if (verb?.lemma?.yiddish) {
+			exampleDisplay = verb.lemma.yiddish;
 		}
 	}
 

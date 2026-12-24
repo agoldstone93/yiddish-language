@@ -1,20 +1,12 @@
-import fs from 'fs';
-import path from 'path';
-import { load } from 'js-yaml';
 import Link from 'next/link';
 import { InferGetStaticPropsType } from 'next';
 import Head from 'next/head';
 import type { Verb } from '@/types/verb';
+import { getAllVerbs } from '@/lib/verbs';
 import { formatVerbMeanings } from '@/lib/verbSenses';
 
 export const getStaticProps = async () => {
-  const verbsDir = path.join(process.cwd(), 'content/verbs');
-  const files = fs.readdirSync(verbsDir);
-
-  const verbs: Verb[] = files.map(file => {
-    const content = load(fs.readFileSync(path.join(verbsDir, file), 'utf8')) as Verb;
-    return content;
-  });
+  const verbs = getAllVerbs();
 
   verbs.sort((a, b) => a.lemma.yiddish.localeCompare(b.lemma.yiddish, 'yi'));
 

@@ -1,8 +1,6 @@
-import fs from 'fs';
-import path from 'path';
-import { load } from 'js-yaml';
 import Head from 'next/head';
 import { Verb } from '@/types/verb';
+import { getAllVerbs, getVerb } from '@/lib/verbs';
 import { getPastForms } from '@/lib/grammar/past';
 import { getFutureForms } from '@/lib/grammar/future';
 import { getConditionalForms } from '@/lib/grammar/conditional';
@@ -18,15 +16,9 @@ import { getCategory, renderCategoryContent } from '@/lib/categories';
 import { useState } from 'react';
 
 export const getStaticPaths: GetStaticPaths = async () => {
-  const verbsDir = path.join(process.cwd(), 'content/verbs');
-  const files = fs.readdirSync(verbsDir);
-
-  const paths = files.map((file: string) => {
-    const content = load(
-      fs.readFileSync(path.join(verbsDir, file), 'utf8')
-    ) as Verb;
-    return { params: { id: content.id } };
-  });
+  const paths = getAllVerbs().map((verb) => ({
+    params: { id: verb.id },
+  }));
 
   return { paths, fallback: false };
 };
@@ -38,16 +30,15 @@ export const getStaticProps: GetStaticProps<{
   category: CategoryData
 }> = async ({ params }) => {
   const id = params?.id as string;
-  const verbsDir = path.join(process.cwd(), 'content/verbs');
-  const filePath = path.join(verbsDir, `${id}.yml`);
+  const verb = getVerb(id);
 
-  const content = load(
-    fs.readFileSync(filePath, 'utf8')
-  ) as Verb;
+  if (!verb) {
+    return { notFound: true };
+  }
 
   let category: CategoryData = null;
-  if (content.categoryId) {
-    const cat = getCategory(content.categoryId);
+  if (verb.categoryId) {
+    const cat = getCategory(verb.categoryId);
     if (cat) {
       category = {
         name: cat.name,
@@ -56,7 +47,7 @@ export const getStaticProps: GetStaticProps<{
     }
   }
 
-  return { props: { verb: content, category } };
+  return { props: { verb, category } };
 };
 
 export default function VerbPage({ verb, category }: InferGetStaticPropsType<typeof getStaticProps>) {
@@ -112,7 +103,7 @@ export default function VerbPage({ verb, category }: InferGetStaticPropsType<typ
 
           {/* Metadata */}
           {verb.senses?.[0]?.english && <p><strong>Meaning:</strong> {formatVerbMeanings(verb.senses)}</p>}
-          {verb.categoryId && <p><strong>Category:</strong> {verb.categoryId}</p>}
+          {verb.categoryId && <p><strong>Category:</strong> {category?.name ?? verb.categoryId}</p>}
         </div>
 
         {/* Category Explainer */}
