@@ -105,7 +105,7 @@ function buildClauseSegments(
     append(parts.subject[language], 'pronoun');
   }
 
-  // Extract and handle reflexive pronoun (зиך) if present in remainder
+  // Extract and handle reflexive pronoun (זיך) if present in remainder
   const zikhIndex = remainder.findIndex(word => word === (language === 'yiddish' ? 'זיך' : 'zikh'));
   const hasZikh = zikhIndex !== -1;
   

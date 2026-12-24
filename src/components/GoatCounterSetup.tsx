@@ -1,27 +1,28 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/router";
 
 interface GoatCounterConfig {
-  appendTo?: string;
+  className?: string;
   customPath?: string;
-  onLoad?: (count: number) => void;
 }
 
-export function GoatCounterSetup({ 
-  appendTo = "#goatcounter-page-views", 
+export function GoatCounterSetup({
+  className,
   customPath,
-  onLoad
 }: GoatCounterConfig = {}) {
   const router = useRouter();
+  const [count, setCount] = useState<number | null>(null);
 
   useEffect(() => {
-    const path = customPath || window.location.pathname || "/";
-    const url =
-      "/counter/" +
-      encodeURIComponent(path) +
-      ".json";
+    if (process.env.NEXT_PUBLIC_ENABLE_ANALYTICS !== "true") {
+      return;
+    }
 
-    fetch(url)
+    const controller = new AbortController();
+    const path = customPath || window.location.pathname || "/";
+    const url = "/counter/" + encodeURIComponent(path) + ".json";
+
+    fetch(url, { signal: controller.signal })
       .then((response) => {
         if (response.status === 404) {
           return { count: 0 };
@@ -32,15 +33,31 @@ export function GoatCounterSetup({
         return response.json();
       })
       .then((data: { count?: string | number }) => {
-        const container = document.querySelector(appendTo);
         const rawCount = Number(String(data.count ?? 0).replace(/,/g, ""));
-        if (container) {
-          container.textContent = String(rawCount).padStart(6, "0");
-        }
-        onLoad?.(rawCount);
+        setCount(Number.isFinite(rawCount) ? rawCount : 0);
       })
-      .catch((err) => console.error(err));
-  }, [appendTo, customPath, onLoad, router.asPath]);
+      .catch((err) => {
+        if (controller.signal.aborted) {
+          return;
+        }
+        console.error(err);
+      });
 
-  return null;
+    return () => {
+      controller.abort();
+    };
+  }, [customPath, router.asPath]);
+
+  if (count === null) {
+    return null;
+  }
+
+  return (
+    <>
+      <p className="text-xs">Page visits:</p>
+      <div id="goatcounter-page-views" className={className}>
+        {String(count).padStart(6, "0")}
+      </div>
+    </>
+  );
 }

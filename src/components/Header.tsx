@@ -43,9 +43,9 @@ export function Header({
                 loading="eager"
                 src="/logo.svg"
                 alt="LoshnLab logo"
-                width={130}
+                width={113}
                 height={30}
-                className="inline-block dark:invert h-7.5 w-32.5"
+                className="inline-block dark:invert h-[30px] w-auto"
               />
             </Link>
             {leftLinks.map((l) => (
@@ -65,7 +65,7 @@ export function Header({
         </div>
         <nav aria-label="Secondary" className="flex items-stretch gap-4">
           {rightLinks.map((l) => (
-            <Link
+            <a
               key={l.label}
               href={l.href}
               className={`flex h-full items-center pt-1.5 text-sm ${
@@ -75,7 +75,7 @@ export function Header({
               }`}
             >
               {l.label}
-            </Link>
+            </a>
           ))}
         </nav>
       </div>

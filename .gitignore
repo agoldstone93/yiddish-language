@@ -44,7 +44,8 @@ next-env.d.ts
 /public/admin/config.yml
 /public/admin/config.local.yml
 
-# search indexes
+# generated public artifacts
 /public/search-index.json
+/public/sitemap.xml
 /public/admin/js/grammar.js
 /public/admin/js/grammar.js.map

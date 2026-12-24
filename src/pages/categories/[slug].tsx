@@ -1,13 +1,11 @@
-import fs from "fs";
-import path from "path";
-import { load } from "js-yaml";
-import Head from "next/head";
+import { PageHead } from "@/components/PageHead";
 import StaticPageLayout from "@/components/StaticPageLayout";
 import { getAllCategories, getCategory } from "@/lib/categories";
+import { getVerb } from "@/lib/verbs";
 import { GetStaticPaths, GetStaticProps } from "next";
-import { usePathname } from 'next/navigation'
 
 type CategoryPageProps = {
+	slug: string;
 	category: {
 		name: string;
 		content: string;
@@ -35,13 +33,9 @@ export const getStaticProps: GetStaticProps<CategoryPageProps> = async ({
 	// Try to get a Yiddish lemma from the verb file matching the example slug
 	let exampleDisplay = category.exampleLabel || exampleSlug;
 	if (exampleSlug) {
-		const verbPath = path.join(process.cwd(), "content/verbs", `${exampleSlug}.yml`);
-		if (fs.existsSync(verbPath)) {
-			const raw = fs.readFileSync(verbPath, "utf8");
-			const verb = load(raw) as { lemma?: { yiddish?: string } };
-			if (verb?.lemma?.yiddish) {
-				exampleDisplay = verb.lemma.yiddish;
-			}
+		const verb = getVerb(exampleSlug);
+		if (verb?.lemma?.yiddish) {
+			exampleDisplay = verb.lemma.yiddish;
 		}
 	}
 
@@ -49,6 +43,7 @@ export const getStaticProps: GetStaticProps<CategoryPageProps> = async ({
 	const exampleHref = exampleSlug ? `/verbs/${exampleSlug}` : undefined;
 	return {
 		props: {
+			slug,
 			category: {
 				name: category.name,
 				content: category.content,
@@ -59,16 +54,14 @@ export const getStaticProps: GetStaticProps<CategoryPageProps> = async ({
 	};
 };
 
-export default function CategoryPage({ category }: CategoryPageProps) {
+export default function CategoryPage({ category, slug }: CategoryPageProps) {
 	return (
 		<>
-			<Head>
-				<title>{`${category.name} - LoshnLab`}</title>
-				<meta name="description" content={`Learn about ${category.name} in Yiddish - conjugation guide with examples`} />
-				<meta property="og:title" content={`LoshnLab - ${category.name}`} />
-				<meta property="og:description" content={`Learn about ${category.name} in Yiddish - conjugation guide with examples`} />
-				<meta property="og:url" content={`https://loshnlab.com${usePathname()}`} />
-			</Head>
+			<PageHead
+				title={category.name}
+				description={`Learn about ${category.name} in Yiddish — conjugation guide with examples.`}
+				path={`/categories/${slug}`}
+			/>
 			<StaticPageLayout
 				title={category.name}
 				content={category.content}

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { parseMarkdown } from "@/lib/markdown";
 import { YiddishText } from "@/components/YiddishText";
 
@@ -22,9 +23,9 @@ export default function StaticPageLayout({
       {exampleText && exampleHref && (
         <div className="content-prose">
           <span className="mr-2">Example:</span>
-          <a href={exampleHref} className="app-link">
+          <Link href={exampleHref} className="app-link">
             <YiddishText>{exampleText}</YiddishText>
-          </a>
+          </Link>
         </div>
       )}
       <div

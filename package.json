@@ -4,13 +4,14 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "npm run build:grammar && npm run build:search-index && node scripts/switch-decap-config.mjs local && next dev",
-    "dev:prod": "npm run build:grammar && npm run build:search-index && node scripts/switch-decap-config.mjs prod && next dev",
-    "build": "npm run build:grammar && npm run build:search-index && node scripts/switch-decap-config.mjs prod && next build",
+    "dev": "npm run build:grammar && npm run build:search-index && npm run build:sitemap && node scripts/switch-decap-config.mjs local && next dev",
+    "dev:prod": "npm run build:grammar && npm run build:search-index && npm run build:sitemap && node scripts/switch-decap-config.mjs prod && next dev",
+    "build": "npm run build:grammar && npm run build:search-index && npm run build:sitemap && node scripts/switch-decap-config.mjs prod && next build",
     "build:grammar": "node scripts/build-grammar.mjs",
     "build:search-index": "node scripts/build-search-index.mjs",
+    "build:sitemap": "node scripts/build-sitemap.mjs",
     "start": "node scripts/switch-decap-config.mjs prod && next start",
-    "lint": "eslint",
+    "lint": "eslint --max-warnings=0",
     "typecheck": "tsc --noEmit",
     "cms:config:local": "node scripts/switch-decap-config.mjs local",
     "cms:config:prod": "node scripts/switch-decap-config.mjs prod",
@@ -51,5 +52,10 @@
     "postcss": ">=8.5.10",
     "minimatch": ">=11.0.1",
     "postcss-selector-parser": ">=6.1.5"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "fsevents@2.3.3": true,
+    "unrs-resolver@1.12.2": true
   }
 }

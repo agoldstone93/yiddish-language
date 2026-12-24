@@ -14,7 +14,7 @@ export function getVerb(id: string): Verb | null {
 }
 
 export function getAllVerbs(): Verb[] {
-  const files = fs.readdirSync(verbsDir);
+  const files = fs.readdirSync(verbsDir).filter((file) => file.endsWith(".yml"));
 
   return files.map((file) => {
     const raw = fs.readFileSync(path.join(verbsDir, file), "utf8");
