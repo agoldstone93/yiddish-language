@@ -22,8 +22,8 @@
   },
   "dependencies": {
     "downshift": "^9.6.0",
-    "js-yaml": "^5.6.0",
-    "markdown-it": "^15.0.3",
+    "js-yaml": "^5.6.1",
+    "markdown-it": "^15.2.0",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"
