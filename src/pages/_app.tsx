@@ -44,13 +44,13 @@ export default function App({ Component, pageProps }: AppProps) {
         "",
         window.location.pathname + window.location.search
       );
-      window.location.assign("/admin/");
+      void router.push("/admin/");
     });
 
     identity.on("error", () => {
       setIdentityStatus("error");
     });
-  }, []);
+  }, [router]);
 
   const initIdentityIfPresent = useCallback(() => {
     // @ts-expect-error - provided by the Netlify Identity widget script at runtime
@@ -83,16 +83,11 @@ export default function App({ Component, pageProps }: AppProps) {
       />
 
       {enableAnalytics && shouldTrackPage && (
-        <>
-          <Script id="goatcounter-allow-local" strategy="beforeInteractive">
-            {"window.goatcounter = window.goatcounter || {}; window.goatcounter.allow_local = true;"}
-          </Script>
-          <Script
-            data-goatcounter="https://adamgoldstone.goatcounter.com/count"
-            src="https://gc.zgo.at/count.js"
-            strategy="afterInteractive"
-          />
-        </>
+        <Script
+          data-goatcounter="https://adamgoldstone.goatcounter.com/count"
+          src="https://gc.zgo.at/count.js"
+          strategy="afterInteractive"
+        />
       )}
 
       {showConfirmingOverlay && (
