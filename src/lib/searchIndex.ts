@@ -1,5 +1,4 @@
 import type { Verb } from "@/types/verb";
-import { getAllVerbs } from "@/lib/verbs";
 
 export type SearchEntry = {
   id: string;
@@ -34,8 +33,4 @@ export function buildVerbSearchIndex(verbs: Verb[]): SearchEntry[] {
       searchTerms,
     };
   });
-}
-
-export function getVerbSearchIndex(): SearchEntry[] {
-  return buildVerbSearchIndex(getAllVerbs());
 }
