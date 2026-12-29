@@ -6,7 +6,7 @@ type PageProps = {
   slug: string;
   page: {
     title: string;
-    content: string;
+    contentHtml: string;
   };
 };
 

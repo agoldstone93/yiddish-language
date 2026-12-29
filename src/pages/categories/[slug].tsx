@@ -1,6 +1,6 @@
 import { PageHead } from "@/components/PageHead";
 import StaticPageLayout from "@/components/StaticPageLayout";
-import { getAllCategories, getCategory } from "@/lib/categories";
+import { getAllCategories, getCategory, renderCategoryContent } from "@/lib/categories";
 import { getVerb } from "@/lib/verbs";
 import { GetStaticPaths, GetStaticProps } from "next";
 
@@ -8,7 +8,7 @@ type CategoryPageProps = {
 	slug: string;
 	category: {
 		name: string;
-		content: string;
+		contentHtml: string;
 		exampleHref?: string;
 		exampleText?: string;
 	};
@@ -46,7 +46,7 @@ export const getStaticProps: GetStaticProps<CategoryPageProps> = async ({
 			slug,
 			category: {
 				name: category.name,
-				content: category.content,
+				contentHtml: renderCategoryContent(category.content),
 				exampleHref,
 				exampleText: exampleLabel,
 			},
@@ -64,7 +64,7 @@ export default function CategoryPage({ category, slug }: CategoryPageProps) {
 			/>
 			<StaticPageLayout
 				title={category.name}
-				content={category.content}
+				contentHtml={category.contentHtml}
 				exampleHref={category.exampleHref}
 				exampleText={category.exampleText}
 			/>
