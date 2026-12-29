@@ -33,6 +33,16 @@ describe('GoatCounterSetup', () => {
 		expect(container.innerHTML).toBe('');
 	});
 
+	it('reserves space with an invisible placeholder while loading', () => {
+		process.env.NEXT_PUBLIC_ENABLE_ANALYTICS = 'true';
+		fetchMock.mockImplementation(() => new Promise(() => {}));
+
+		const { container } = render(<GoatCounterSetup className="mono" />);
+		const wrapper = container.firstElementChild;
+		expect(wrapper?.className).toContain('invisible');
+		expect(wrapper?.getAttribute('aria-hidden')).toBe('true');
+	});
+
 	it('fetches once and renders zero-padded count in React state', async () => {
 		process.env.NEXT_PUBLIC_ENABLE_ANALYTICS = 'true';
 		fetchMock.mockResolvedValue({
