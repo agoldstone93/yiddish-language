@@ -84,14 +84,16 @@ export default function App({ Component, pageProps }: AppProps) {
 
   return (
     <>
-      <Script
-        src="https://identity.netlify.com/v1/netlify-identity-widget.js"
-        strategy="afterInteractive"
-        onLoad={() => {
-          if (typeof window === "undefined") return;
-          initIdentityIfPresent();
-        }}
-      />
+      {hasToken && (
+        <Script
+          src="https://identity.netlify.com/v1/netlify-identity-widget.js"
+          strategy="afterInteractive"
+          onLoad={() => {
+            if (typeof window === "undefined") return;
+            initIdentityIfPresent();
+          }}
+        />
+      )}
 
       {enableAnalytics && shouldTrackPage && (
         <Script
