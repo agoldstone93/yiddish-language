@@ -8,6 +8,7 @@ import Link from "next/link";
 import { Noto_Sans_Hebrew } from "next/font/google";
 
 const notoSansHebrew = Noto_Sans_Hebrew({
+  subsets: ["hebrew"],
   weight: ["400", "600", "700"],
   variable: "--font-yiddish",
 });
@@ -84,14 +85,16 @@ export default function App({ Component, pageProps }: AppProps) {
 
   return (
     <>
-      <Script
-        src="https://identity.netlify.com/v1/netlify-identity-widget.js"
-        strategy="afterInteractive"
-        onLoad={() => {
-          if (typeof window === "undefined") return;
-          initIdentityIfPresent();
-        }}
-      />
+      {hasToken && (
+        <Script
+          src="https://identity.netlify.com/v1/netlify-identity-widget.js"
+          strategy="afterInteractive"
+          onLoad={() => {
+            if (typeof window === "undefined") return;
+            initIdentityIfPresent();
+          }}
+        />
+      )}
 
       {enableAnalytics && shouldTrackPage && (
         <Script

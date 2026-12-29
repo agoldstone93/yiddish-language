@@ -10,11 +10,12 @@ export function GoatCounterSetup({
   className,
   customPath,
 }: GoatCounterConfig = {}) {
+  const analyticsEnabled = process.env.NEXT_PUBLIC_ENABLE_ANALYTICS === "true";
   const router = useRouter();
   const [count, setCount] = useState<number | null>(null);
 
   useEffect(() => {
-    if (process.env.NEXT_PUBLIC_ENABLE_ANALYTICS !== "true") {
+    if (!analyticsEnabled) {
       return;
     }
 
@@ -46,18 +47,21 @@ export function GoatCounterSetup({
     return () => {
       controller.abort();
     };
-  }, [customPath, router.asPath]);
+  }, [analyticsEnabled, customPath, router.asPath]);
 
-  if (count === null) {
+  if (!analyticsEnabled) {
     return null;
   }
 
   return (
-    <>
+    <div
+      className={count === null ? "invisible" : undefined}
+      aria-hidden={count === null ? true : undefined}
+    >
       <p className="text-xs">Page visits:</p>
       <div id="goatcounter-page-views" className={className}>
-        {String(count).padStart(6, "0")}
+        {count === null ? "000000" : String(count).padStart(6, "0")}
       </div>
-    </>
+    </div>
   );
 }

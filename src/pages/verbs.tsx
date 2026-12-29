@@ -1,14 +1,23 @@
 import Link from 'next/link';
 import { InferGetStaticPropsType } from 'next';
 import { PageHead } from '@/components/PageHead';
-import type { Verb } from '@/types/verb';
 import { getAllVerbs } from '@/lib/verbs';
 import { formatVerbMeanings } from '@/lib/verbSenses';
 
-export const getStaticProps = async () => {
-  const verbs = getAllVerbs();
+type VerbListItem = {
+  id: string;
+  yiddish: string;
+  meanings: string;
+};
 
-  verbs.sort((a, b) => a.lemma.yiddish.localeCompare(b.lemma.yiddish, 'yi'));
+export const getStaticProps = async () => {
+  const verbs: VerbListItem[] = getAllVerbs()
+    .sort((a, b) => a.lemma.yiddish.localeCompare(b.lemma.yiddish, 'yi'))
+    .map((verb) => ({
+      id: verb.id,
+      yiddish: verb.lemma.yiddish,
+      meanings: formatVerbMeanings(verb.senses),
+    }));
 
   return { props: { verbs } };
 };
@@ -19,8 +28,8 @@ export default function VerbsPage({ verbs }: InferGetStaticPropsType<typeof getS
     return raw;
   };
 
-  const grouped = verbs.reduce<Record<string, Verb[]>>((acc, verb) => {
-    const firstChar = verb.lemma.yiddish?.trim()?.charAt(0) || '#';
+  const grouped = verbs.reduce<Record<string, VerbListItem[]>>((acc, verb) => {
+    const firstChar = verb.yiddish?.trim()?.charAt(0) || '#';
     const letter = normalizeLetter(firstChar);
     if (!acc[letter]) acc[letter] = [];
     acc[letter].push(verb);
@@ -71,8 +80,8 @@ export default function VerbsPage({ verbs }: InferGetStaticPropsType<typeof getS
                       href={`/verbs/${verb.id}`}
                       className="text-lg font-semibold underline underline-offset-2 hover:no-underline flex justify-between"
                     >
-                      <span>{formatVerbMeanings(verb.senses)}</span>
-                      <span>{verb.lemma.yiddish}</span>
+                      <span>{verb.meanings}</span>
+                      <span>{verb.yiddish}</span>
                     </Link>
                   </li>
                 ))}

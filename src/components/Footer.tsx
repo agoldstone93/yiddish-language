@@ -1,11 +1,13 @@
 import Link from "next/link";
-import { Kode_Mono } from 'next/font/google'
+import { Kode_Mono } from 'next/font/google';
 import { GoatCounterSetup } from "./GoatCounterSetup";
 
 const kodeMono = Kode_Mono({
   weight: '400',
   subsets: ['latin'],
-})
+  preload: false,
+  display: 'swap',
+});
 
 export function Footer({
   href = "https://ko-fi.com/loshnlab",
