@@ -8,6 +8,7 @@ import Link from "next/link";
 import { Noto_Sans_Hebrew } from "next/font/google";
 
 const notoSansHebrew = Noto_Sans_Hebrew({
+  subsets: ["hebrew"],
   weight: ["400", "600", "700"],
   variable: "--font-yiddish",
 });
